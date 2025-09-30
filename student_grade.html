@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+
+    <div>
+        <p>Enter password</p>
+        <input type="text" id="password">
+        <button id="button">Check password</button>
+        <p id="message"></p>
+
+        <input type="number" id="option">
+        <button id="main">Done</button>
+        
+    </div>
+    
+
+    
+    <script> 
+      let students = []; 
+      let marks = []; 
+      let number_of_subject; 
+      let average; 
+      let grade_mark; 
+      let total_mark; 
+      let student; 
+    //   let teacher_pass = document.getElementById("password").value;//prompt("Enter password"); 
+      let password = "pass1234";
+
+      function CheckPassword() {
+        
+      const total = () => { 
+        total_mark = 0; 
+        for (let j = 0; j < marks.length; j++) 
+        { 
+            total_mark += marks[j]; 
+        } } 
+
+        const avg = () =>{ 
+            average = total_mark/number_of_subject; 
+        } 
+
+
+        const grade = () => { 
+            grade_mark = average > 90? "A": 
+            average > 75? "B": 
+            average > 50 ? "C":"Fail" 
+        } 
+
+        let teacher_pass = document.getElementById("password").value;
+        if (teacher_pass == password) 
+        {   
+             
+          MainProgram();
+            }
+            
+            else { 
+                console.log("Invalid password"); 
+                let invalid_message = "Invalid password";
+                document.getElementById("message").textContent= invalid_message;
+            }
+      }
+
+      document.getElementById("button").addEventListener("click", CheckPassword);
+      document.getElementById("main").addEventListener("click", MainProgram);
+
+
+
+
+
+
+
+
+
+
+        function MainProgram() {
+
+                let option; 
+                while (option !== 3) { 
+                    option = document.getElementById("option").value;//Number(prompt("Enter option 1.Add student 2.Show student detail")); 
+                    let main_message = "select option 1.Add student 2.Show student detail 3.Exit ";
+                    document.getElementById("message").textContent= main_message;
+                    switch (option) 
+                    { 
+                        case 1: 
+                            marks = []; 
+                            student = { 
+                                student_name : String(prompt("Enter student name")), 
+                                student_age : Number(prompt("Enter student age")), 
+                                course_name : String(prompt("Enter course name")) }; 
+                                number_of_subject = Number(prompt("Enter Number of subject")); 
+                                for (let i = 0; i < number_of_subject; i++) { 
+                                    let mark = Number(prompt(`Enter mark of ${i+1}`)); 
+                                    marks.push(mark); 
+                                } 
+                                total() 
+                                avg() 
+                                grade() 
+                                student.marks = marks; 
+                                student.total =total_mark; 
+                                student.average =average; 
+                                student.grade =grade_mark; 
+                                students.push(student); 
+                                console.log(`student detail added successfully`); 
+                                break; 
+
+                        case 2: 
+                            if (students.length > 0) 
+                                { 
+                                console.log("All Students Information:"); 
+                                for (let [index, s] of students.entries()) 
+                                { 
+                                document.write(`<div>
+                                            <h1>${s.student_name}</h1>
+                                    </div>`);
+                                    console.log(`\nStudent ${index + 1}:`); 
+                                    console.log(`Name: ${s.student_name}`); 
+                                    console.log(`Age: ${s.student_age}`); 
+                                    console.log(`Course: ${s.course_name}`); 
+                                    console.log(`Marks: ${s.marks}`); 
+                                    console.log(`Total: ${s.total}`); 
+                                    console.log(`Average: ${s.average.toFixed(2)}`); 
+                                    console.log(`Grade: ${s.grade}`);                            
+                                } } 
+                            else 
+                                { 
+                                console.log("No student added yet!"); 
+                                } 
+                            break; 
+                            
+                        case 3:
+
+                            console.log("Exiting program... Thank you!"); 
+                            break; 
+
+                            default: 
+                            console.log("Enter valid option"); 
+                            break;     
+                    
+                    } 
+                    } 
+                            
+                        let students_name = students.map((name) => (name.student_name)); 
+                            console.log("All student names:", students_name); 
+
+                        let student_grade = students.filter((g) => g.grade == "A"); 
+                            console.log(student_grade); 
+
+                        let allMarks = students.flatMap(s => s.marks); 
+
+                        let avgMarks = allMarks.reduce((sum, m) => sum + m, 0) / allMarks.length; 
+                            console.log("Overall Average (all subjects):", avgMarks); 
+                        } 
+    </script> 
+  </body>
+</html>
