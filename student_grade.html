@@ -7,19 +7,33 @@
   </head>
   <body>
 
+    
     <div>
         <p>Enter password</p>
         <input type="text" id="password">
         <button id="button">Check password</button>
         <p id="message"></p>
 
-        <input type="number" id="option">
-        <button id="main">Done</button>
+        <div id="display" style="display: none;">
+            <p id="select_option"></p>
+            <input type="number" id="option">
+            <button id="main">Done</button>
+        </div>
+        
+        <div id="add" style="display: none;">
+            <input type="text" id="student_name" placeholder="Enter student name"><br>
+            <input type="number" id="student_age" placeholder="Enter student age"><br>
+            <input type="text" id="course_name" placeholder="Enter course Name"><br>
+            <input type="number" id="number_of_subject" placeholder="Enter Number of Subject"><br>
+            <button id="add_detail">add</button>
+        </div>
+
+        <div id="marks_container" >
+        <p>hi</p>
+        </div>
         
     </div>
-    
-
-    
+ 
     <script> 
       let students = []; 
       let marks = []; 
@@ -31,7 +45,7 @@
     //   let teacher_pass = document.getElementById("password").value;//prompt("Enter password"); 
       let password = "pass1234";
 
-      function CheckPassword() {
+      
         
       const total = () => { 
         total_mark = 0; 
@@ -51,52 +65,74 @@
             average > 50 ? "C":"Fail" 
         } 
 
-        let teacher_pass = document.getElementById("password").value;
+        function CheckPassword() {
+
+        let teacher_pass = document.getElementById("password").value ;
         if (teacher_pass == password) 
         {   
              
-          MainProgram();
+            document.getElementById("message").textContent=`Welcome Teacher`;
+            document.getElementById("display").style.display = "block";
             }
             
-            else { 
-                console.log("Invalid password"); 
-                let invalid_message = "Invalid password";
-                document.getElementById("message").textContent= invalid_message;
+        else { 
+            console.log("Invalid password"); 
+            let invalid_message = "Invalid password";
+            document.getElementById("message").textContent= invalid_message;
+                
             }
+
+        document.getElementById("password").value="" ;
       }
 
-      document.getElementById("button").addEventListener("click", CheckPassword);
-      document.getElementById("main").addEventListener("click", MainProgram);
+      
 
+        let main_message = "select option 1.Add student 2.Show student detail 3.Exit ";
+        document.getElementById("select_option").textContent= main_message;
 
-
-
-
-
-
-
-
+        let option;
 
         function MainProgram() {
 
-                let option; 
-                while (option !== 3) { 
+                 
+                 
                     option = document.getElementById("option").value;//Number(prompt("Enter option 1.Add student 2.Show student detail")); 
-                    let main_message = "select option 1.Add student 2.Show student detail 3.Exit ";
-                    document.getElementById("message").textContent= main_message;
+                    document.getElementById("add").style.display = "block";
+                    document.getElementById("option").value = "";
+        }
                     switch (option) 
                     { 
                         case 1: 
-                            marks = []; 
-                            student = { 
-                                student_name : String(prompt("Enter student name")), 
-                                student_age : Number(prompt("Enter student age")), 
-                                course_name : String(prompt("Enter course name")) }; 
-                                number_of_subject = Number(prompt("Enter Number of subject")); 
+                            
+                            
+
+                            
+                                
+                            
+                                const marks = []; 
+                                const student = { 
+                                student_name : document.getElementById("student_name").value ,//String(prompt("Enter student name")), 
+                                student_age :  Number(document.getElementById("student_age").value ),//Number(prompt("Enter student age")), 
+                                course_name :  document.getElementById("course_name").value,//String(prompt("Enter course name")) }; 
+                                number_of_subject : Number(prompt("Enter Number of subject")) //Number(document.getElementById("number_of_subject").value)
+                            }
+                        
+
+                        function add_student() {
+                                const container = document.getElementById("marks_container");
+                                 
                                 for (let i = 0; i < number_of_subject; i++) { 
                                     let mark = Number(prompt(`Enter mark of ${i+1}`)); 
+                                    const input = document.createElement("input");
+                                    input.type = "number";
+                                    input.classList="input_marks";
+
+                                    container.appendChild(input);
+                                    container.appendChild(document.createElement("br"));
+
                                     marks.push(mark); 
                                 } 
+                            
                                 total() 
                                 avg() 
                                 grade() 
@@ -106,6 +142,9 @@
                                 student.grade =grade_mark; 
                                 students.push(student); 
                                 console.log(`student detail added successfully`); 
+
+                            }
+                            
                                 break; 
 
                         case 2: 
@@ -142,7 +181,7 @@
                             break;     
                     
                     } 
-                    } 
+                    
                             
                         let students_name = students.map((name) => (name.student_name)); 
                             console.log("All student names:", students_name); 
@@ -154,7 +193,11 @@
 
                         let avgMarks = allMarks.reduce((sum, m) => sum + m, 0) / allMarks.length; 
                             console.log("Overall Average (all subjects):", avgMarks); 
-                        } 
+
+            document.getElementById("button").addEventListener("click", CheckPassword);
+            document.getElementById("main").addEventListener("click", MainProgram);
+            document.getElementById("add_detail").addEventListener("click", add_student);
+                        
     </script> 
   </body>
 </html>
